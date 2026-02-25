@@ -5,6 +5,8 @@ import com.example.demo.ex01.model.Ex01Dto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class Ex01Service {
@@ -18,5 +20,10 @@ public class Ex01Service {
         Ex01 ex01 = ex01Repository.findById(idx).orElseThrow(
                 () -> new RuntimeException());
         return Ex01Dto.Res.from(ex01);
+    }
+
+    public List<Ex01Dto.Res> list() {
+        List<Ex01> ex01List = ex01Repository.findAll();
+        return ex01List.stream().map(Ex01Dto.Res::from).toList();
     }
 }
